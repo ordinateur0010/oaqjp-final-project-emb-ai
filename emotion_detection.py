@@ -5,5 +5,10 @@ def emotion_detector(text_to_analyze):
     headers = {"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"}
     json_obj = { "raw_document": { "text": text_to_analyze } }
     response = requests.post(url, json = json_obj, headers = headers)
-    
-    return response.text
+
+    formatted_response = json.loads(response.text)
+    emotion_scores = formatted_response['emotionPredictions'][0]['emotion']
+    dominant_emotion = max(emotion_scores, key = emotion_scores.get)
+    emotion_scores['dominant_emotion'] = dominant_emotion
+
+    return f'Type is: {type(emotion_scores)} with values: {emotion_scores}, dominant emotion is {dominant_emotion}'
