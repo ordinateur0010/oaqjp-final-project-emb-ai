@@ -11,4 +11,4 @@ def emotion_detector(text_to_analyze):
     dominant_emotion = max(emotion_scores, key = emotion_scores.get)
     emotion_scores['dominant_emotion'] = dominant_emotion
 
-    return f'Type is: {type(emotion_scores)} with values: {emotion_scores}, dominant emotion is {dominant_emotion}'
+    return emotion_scores
