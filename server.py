@@ -8,6 +8,9 @@ def emotion_analyzer():
     text_to_analyze = request.args.get('textToAnalyze')
     result = emotion_detector(text_to_analyze)
 
+    if None in result.values():
+        return 'Invalid input! Please try again.'
+
     return_str = (
     f"For the given statement, the system response is 'anger': {result['anger']}, "
     f"'disgust': {result['disgust']}, 'fear': {result['fear']}, 'joy': {result['joy']} "
